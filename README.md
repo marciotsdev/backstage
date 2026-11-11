@@ -1,3 +1,10 @@
-# backstage
+# [Backstage](https://backstage.io)
 
-Codigo-fonte do Backstage (IDP) -- repo separado do gitops-manifests de proposito
+This is your newly scaffolded Backstage App, Good Luck!
+
+To start the app, run:
+
+```sh
+yarn install
+yarn start
+```
