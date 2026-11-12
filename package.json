@@ -51,7 +51,12 @@
   "resolutions": {
     "@yarnpkg/core": "4.9.1",
     "@types/react": "^18",
-    "@types/react-dom": "^18"
+    "@types/react-dom": "^18",
+    "@graphql-tools/utils": "^12.0.1",
+    "adm-zip": "^0.6.1",
+    "basic-ftp": "^6.2.1",
+    "tar": "^7.5.21",
+    "undici": "^7.30.1"
   },
   "prettier": "@backstage/cli/config/prettier",
   "lint-staged": {
