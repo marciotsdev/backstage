@@ -164,7 +164,13 @@ auth:
   # see https://backstage.io/docs/auth/ to learn about auth providers
   providers:
     # See https://backstage.io/docs/auth/guest/provider
-    guest: {}
+    # dangerouslyAllowOutsideDevelopment: lab sem SSO ainda (Keycloak
+    # planejado como proximo passo) -- sem isso o backend recusa o guest
+    # auth com 403 quando NODE_ENV != "development" (achado real em
+    # 2026-11-18, primeiro deploy no k8s-backstage). Remover quando sair
+    # do guest pra autenticacao real.
+    guest:
+      dangerouslyAllowOutsideDevelopment: true
   # see https://backstage.io/docs/ai/mcp-actions#client-id-metadata-documents
   # to learn more about client id metadata documents
   clientIdMetadataDocuments:
