@@ -117,11 +117,17 @@ backend:
     origin: http://localhost:3000
     methods: [GET, HEAD, PATCH, POST, PUT, DELETE]
     credentials: true
-  # This is for local development only, it is not recommended to use this in production
-  # The production database configuration is stored in app-config.production.yaml
+  # Postgres real -- troca do sqlite :memory: feita em 2026-11-19, pre-
+  # requisito pra multiplas replicas (sqlite :memory: e por-processo, cada
+  # replica teria seu proprio catalogo isolado). Credenciais injetadas via
+  # env vars (Secret backstage-postgres-credentials, fora do git).
   database:
-    client: better-sqlite3
-    connection: ':memory:'
+    client: pg
+    connection:
+      host: ${POSTGRES_HOST}
+      port: ${POSTGRES_PORT}
+      user: ${POSTGRES_USER}
+      password: ${POSTGRES_PASSWORD}
   # see https://backstage.io/docs/ai/mcp-actions#actions-configuration for more details
   actions:
     pluginSources:
@@ -209,6 +215,14 @@ catalog:
       target: ../../examples/org.yaml
       rules:
         - allow: [User, Group]
+
+    # O proprio catalog-info.yaml deste repo, lido direto do Forgejo (raw) --
+    # tipo "url" nao precisa de integracao registrada (github/gitlab/etc),
+    # so um fetch http simples.
+    - type: url
+      target: http://192.168.15.70:3000/forgejo_admin/backstage/raw/branch/main/catalog-info.yaml
+      rules:
+        - allow: [Component]
 
     ## Uncomment these lines to add more example data
     # - type: url

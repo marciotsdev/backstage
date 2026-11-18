@@ -2,12 +2,13 @@ apiVersion: backstage.io/v1alpha1
 kind: Component
 metadata:
   name: backstage
-  description: An example of a Backstage application.
-  # Example for optional annotations
-  # annotations:
-  #   github.com/project-slug: backstage/backstage
-  #   backstage.io/techdocs-ref: dir:.
+  description: >-
+    Portal de desenvolvedores do lab -- a propria instancia do Backstage,
+    rodando no cluster k8s-backstage. Imagem publicada e assinada pelo
+    pipeline Tekton do k8s-ci.
+  annotations:
+    backstage.io/source-location: url:http://192.168.15.70:3000/forgejo_admin/backstage
 spec:
-  type: website
-  owner: john@example.com
+  type: service
   lifecycle: experimental
+  owner: guest
