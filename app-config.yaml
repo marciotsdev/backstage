@@ -1,6 +1,9 @@
 app:
   title: Scaffolded Backstage App
-  baseUrl: http://localhost:3000
+  # Baked na imagem -- precisa bater com a URL real de acesso (Ingress),
+  # nao com localhost. app-backend serve o front e o back na mesma porta/
+  # URL em producao, por isso app.baseUrl == backend.baseUrl aqui.
+  baseUrl: https://backstage.lab.local
 
   # Enable all packages by default, this will discover packages from packages/app/package.json
   packages: all
@@ -104,7 +107,7 @@ backend:
   # auth:
   #   keys:
   #     - secret: ${BACKEND_SECRET}
-  baseUrl: http://localhost:7007
+  baseUrl: https://backstage.lab.local
   listen:
     port: 7007
     # Uncomment the following host directive to bind to specific interfaces
@@ -114,7 +117,7 @@ backend:
     # Content-Security-Policy directives follow the Helmet format: https://helmetjs.github.io/#reference
     # Default Helmet Content-Security-Policy values can be removed by setting the key to false
   cors:
-    origin: http://localhost:3000
+    origin: https://backstage.lab.local
     methods: [GET, HEAD, PATCH, POST, PUT, DELETE]
     credentials: true
   # Postgres real -- troca do sqlite :memory: feita em 2026-11-19, pre-
