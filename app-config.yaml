@@ -120,6 +120,13 @@ backend:
     origin: https://backstage.lab.local
     methods: [GET, HEAD, PATCH, POST, PUT, DELETE]
     credentials: true
+  # O catalog "url" reader faz fetch arbitrario, mas o Backstage bloqueia
+  # por padrao (protecao de SSRF) a menos que o host esteja na allowlist --
+  # achado real em 2026-11-19 ao registrar o catalog-info.yaml via location
+  # tipo url apontando pro Forgejo.
+  reading:
+    allow:
+      - host: 192.168.15.70:3000
   # Postgres real -- troca do sqlite :memory: feita em 2026-11-19, pre-
   # requisito pra multiplas replicas (sqlite :memory: e por-processo, cada
   # replica teria seu proprio catalogo isolado). Credenciais injetadas via
