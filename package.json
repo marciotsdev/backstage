@@ -52,7 +52,7 @@
     "@yarnpkg/core": "4.9.1",
     "@types/react": "^18",
     "@types/react-dom": "^18",
-    "@graphql-tools/utils": "^12.0.1",
+    "@graphql-tools/utils": "^13.0.0",
     "adm-zip": "^0.6.1",
     "basic-ftp": "^6.2.1",
     "tar": "^7.5.21",
