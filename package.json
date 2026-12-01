@@ -59,7 +59,8 @@
     "undici": "^7.30.1",
     "brace-expansion": "^2.1.6",
     "ip-address": "^10.3.1",
-    "picomatch": "^4.0.4"
+    "picomatch": "^4.0.4",
+    "cross-spawn": "^7.1.0"
   },
   "prettier": "@backstage/cli/config/prettier",
   "lint-staged": {
