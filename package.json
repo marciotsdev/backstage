@@ -64,8 +64,7 @@
     "ws": "^8.22.2",
     "websocket-driver": "^0.8.3",
     "dompurify": "^3.5.0",
-    "http-proxy-middleware@npm:^2": "2.0.12",
-    "http-proxy-middleware@npm:^4": "4.2.2",
+    "http-proxy-middleware": "^4.2.2",
     "react-router": "^7.18.3"
   },
   "prettier": "@backstage/cli/config/prettier",
