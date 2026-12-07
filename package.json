@@ -61,7 +61,8 @@
     "ip-address": "^10.3.1",
     "picomatch": "^4.0.4",
     "cross-spawn": "^7.1.0",
-    "ws": "^8.22.2"
+    "ws": "^8.22.2",
+    "websocket-driver": "^0.8.3"
   },
   "prettier": "@backstage/cli/config/prettier",
   "lint-staged": {
