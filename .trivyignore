@@ -1,0 +1,9 @@
+# CVE-2026-139998 (react-router, ReDoS em matchPath/matchRoutes, HIGH):
+# fix so existe em react-router 7.18.3+/8.3.1+, mas @backstage/core-app-api
+# (framework, nao so nosso codigo) trava react-router-dom em peer dependency
+# "^6.30.2" -- confirmado em 2026-12-10 que nem a tag "next" (pre-lancamento,
+# 1.20.9-next.2) ja suporta v7. Sem caminho de upgrade disponivel hoje.
+# Mitigacao parcial: o app roda em LAN fechada (sem exposicao a internet),
+# reduz bastante a superficie real de exploracao do ReDoS. Revisar de novo
+# quando o Backstage publicar suporte a react-router v7.
+CVE-2026-139998
