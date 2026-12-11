@@ -7,6 +7,19 @@ metadata:
 spec:
   memberOf: [guests]
 ---
+# Usuario real pro login via Keycloak/OIDC (resolver
+# emailMatchingUserEntityProfileEmail casa pelo profile.email) -- email
+# ficticio de proposito, so precisa bater com o email cadastrado no
+# Keycloak, nao precisa ser entregavel/real (achado, 2026-12-10).
+apiVersion: backstage.io/v1alpha1
+kind: User
+metadata:
+  name: marcio
+spec:
+  profile:
+    email: user_entity@lab.local
+  memberOf: [guests]
+---
 # https://backstage.io/docs/features/software-catalog/descriptor-format#kind-group
 apiVersion: backstage.io/v1alpha1
 kind: Group

@@ -1,14 +1,15 @@
 app:
   # Should be the same as backend.baseUrl when using the `app-backend` plugin.
-  baseUrl: http://localhost:7007
+  baseUrl: https://backstage.lab.local
 
 backend:
   # Note that the baseUrl should be the URL that the browser and other clients
   # should use when communicating with the backend, i.e. it needs to be
   # reachable not just from within the backend host, but from all of your
-  # callers. When its value is "http://localhost:7007", it's strictly private
-  # and can't be reached by others.
-  baseUrl: http://localhost:7007
+  # callers. Corrigido pra o endereco real exposto via Ingress/Traefik --
+  # localhost:7007 nunca funcionaria pro fluxo de redirect do OIDC
+  # (achado real, 2026-12-10, ao preparar a integracao com o Keycloak).
+  baseUrl: https://backstage.lab.local
   # The listener can also be expressed as a single <host>:<port> string. In this case we bind to
   # all interfaces, the most permissive setting. The right value depends on your specific deployment.
   listen: ':7007'
@@ -30,7 +31,22 @@ backend:
 
 auth:
   providers:
+    # guest mantido como fallback ate o login via Keycloak ser validado de
+    # ponta a ponta -- remover depois (2026-12-10).
     guest: {}
+    # Keycloak via OIDC generico. metadataUrl aponta pro discovery document
+    # do realm "backstage" (http://192.168.15.85:8880/realms/backstage/
+    # .well-known/openid-configuration). Resolver casa pelo profile.email
+    # da entidade User no catalogo (ver examples/org.yaml).
+    oidc:
+      production:
+        metadataUrl: ${AUTH_OIDC_METADATA_URL}
+        clientId: ${AUTH_OIDC_CLIENT_ID}
+        clientSecret: ${AUTH_OIDC_CLIENT_SECRET}
+        prompt: auto
+        signIn:
+          resolvers:
+            - resolver: emailMatchingUserEntityProfileEmail
 
 catalog:
   # Overrides the default list locations from app-config.yaml as these contain example data.
