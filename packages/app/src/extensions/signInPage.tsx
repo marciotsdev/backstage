@@ -1,5 +1,6 @@
 import { createFrontendModule } from '@backstage/frontend-plugin-api';
 import { SignInPageBlueprint } from '@backstage/plugin-app-react';
+import oidcAuthApi, { oidcAuthApiRef } from '../apis';
 
 // Sobrescreve a tela de login padrao (so "guest") pra incluir o Keycloak.
 // Mesmo kind ("sign-in-page") + mesmo namespace ("app", o plugin dono do
@@ -19,6 +20,7 @@ const keycloakSignInPage = SignInPageBlueprint.make({
               id: 'oidc',
               title: 'Keycloak',
               message: 'Sign in using Keycloak',
+              apiRef: oidcAuthApiRef,
             },
           ]}
         />
@@ -29,5 +31,5 @@ const keycloakSignInPage = SignInPageBlueprint.make({
 
 export default createFrontendModule({
   pluginId: 'app',
-  extensions: [keycloakSignInPage],
+  extensions: [keycloakSignInPage, oidcAuthApi],
 });
