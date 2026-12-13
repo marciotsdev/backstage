@@ -1,7 +1,6 @@
 import { OAuth2 } from '@backstage/core-app-api';
 import {
   ApiBlueprint,
-  createApiFactory,
   createApiRef,
   discoveryApiRef,
   oauthRequestApiRef,
@@ -29,21 +28,30 @@ export const oidcAuthApiRef = createApiRef<
   id: 'auth.oidc',
 });
 
+// Achado em 2026-12-13: o "params" do ApiBlueprint.make NAO aceita o objeto
+// do createApiFactory() direto -- e um callback (defineParams => defineParams({...})),
+// padrao usado por todos os blueprints do New Frontend System. Passar o
+// objeto puro nao da erro de build (sem tsc rodando localmente aqui, so no
+// pipeline, que nao bloqueia nesse tipo de erro) -- so quebra em runtime com
+// "No implementation available for apiRef{...}", porque a extensao nunca
+// produz o dado "core.api.factory" de verdade.
 const oidcAuthApi = ApiBlueprint.make({
-  params: createApiFactory({
-    api: oidcAuthApiRef,
-    deps: { discoveryApi: discoveryApiRef, oauthRequestApi: oauthRequestApiRef, configApi: configApiRef },
-    factory: ({ discoveryApi, oauthRequestApi, configApi }) =>
-      OAuth2.create({
-        discoveryApi,
-        oauthRequestApi,
-        configApi,
-        // "oidc" tem que bater com o nome do provider registrado no backend
-        // (auth.providers.oidc no app-config.production.yaml).
-        provider: { id: 'oidc', title: 'Keycloak', icon: () => null },
-        environment: 'production',
-      }),
-  }),
+  name: 'oidc',
+  params: defineParams =>
+    defineParams({
+      api: oidcAuthApiRef,
+      deps: { discoveryApi: discoveryApiRef, oauthRequestApi: oauthRequestApiRef, configApi: configApiRef },
+      factory: ({ discoveryApi, oauthRequestApi, configApi }) =>
+        OAuth2.create({
+          discoveryApi,
+          oauthRequestApi,
+          configApi,
+          // "oidc" tem que bater com o nome do provider registrado no backend
+          // (auth.providers.oidc no app-config.production.yaml).
+          provider: { id: 'oidc', title: 'Keycloak', icon: () => null },
+          environment: 'production',
+        }),
+    }),
 });
 
 export default oidcAuthApi;
