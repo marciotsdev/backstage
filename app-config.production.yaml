@@ -30,6 +30,17 @@ backend:
       #     $file: <file-path>/ca/server.crt
 
 auth:
+  # Sem isso, o backend nunca liga o middleware de sessao (express-session)
+  # -- o modulo oidc-provider usa Passport por baixo, que PRECISA de sessao
+  # pra guardar o state/nonce do fluxo OAuth entre o /start e o /handler/
+  # frame. Sem secret aqui, a troca falha com "Authentication failed,
+  # authentication requires session support" (500), mesmo com o provider
+  # oidc configurado certo e o Keycloak respondendo normal -- achado real em
+  # 2026-12-13, só aparece testando o clique de verdade no navegador (o
+  # curl direto contra /start sempre falhava "do jeito esperado" por não
+  # ter cookie nenhum, mascarando esse bug real por trás do mesmo sintoma).
+  session:
+    secret: ${AUTH_SESSION_SECRET}
   providers:
     # guest mantido como fallback ate o login via Keycloak ser validado de
     # ponta a ponta -- remover depois (2026-12-10).
